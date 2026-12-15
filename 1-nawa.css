@@ -1,0 +1,31 @@
+/* Nawa brand overrides: circular product photos in place of transparent cut-outs */
+.sc-slide>div{left:7%!important;top:7%!important;width:86%!important;height:86%!important;border-radius:9999px;overflow:hidden}
+.sc-slide img{object-fit:cover!important;object-position:50% 50%!important;border-radius:9999px}
+.sc-slide[data-cat="0"] img,.sc-slide[data-cat="1"] img,.sc-slide[data-cat="2"] img{object-position:50% 55%!important}
+[aria-label="المنتجات"] button img{border-radius:.5rem}
+.hero-logo svg,.grow svg{display:block}
+#new article img{border-radius:1.25rem}
+/* wordmark fills its box like the reference logotype */
+footer svg text{font-size:360px}
+.hero-logo, .hero-logo svg{overflow:visible}
+footer .grow svg, footer svg{overflow:visible}
+
+/* the coffee-bags shot must read whole, not cropped: fit it inside its window */
+#experience .sum-window{background:#efe3d2}
+#experience .sum-pic img{object-fit:contain!important;object-position:50% 50%!important}
+
+/* nav wordmark stays readable from the first screen */
+header a[href="#top"]{opacity:1!important;pointer-events:auto!important}
+
+/* English mode: the giant Arabic display headings need their own size in LTR */
+:root[dir=ltr] .visit-title{font-size:clamp(2.5rem,7vw,6rem)}
+:root[dir=ltr] .sum-head{font-size:min(9vw,7.5rem);text-wrap:balance}
+
+/* Desktop: no pinned hold on the زورونا section. The reference pins a 100svh stage
+   inside a 230vh section, which leaves ~1.5 viewports of empty brown between the
+   section and the footer in any full-page view. Section is now one viewport tall,
+   same as mobile; the word/bowl scroll reveals still run over that shorter range. */
+@media (min-width:1024px) and (min-height:700px){
+  .visit{height:auto;scroll-margin-top:0}
+  .visit-stage{position:relative}
+}
